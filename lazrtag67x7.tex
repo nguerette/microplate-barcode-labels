@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[total={206.56mm,266mm}, top=6.7mm, left=4.67mm]{geometry} %Should be 5.45mm side margins, dunno where the extra 1.56 mm is coming from
+\usepackage{code128}
+\setlength\parindent{0mm}
+\setlength\tabcolsep{1mm}
+\begin{document}
+
+\input code128
+\X=0.206mm
+\barheight=3.0mm
+\newcommand{\wellplatelabel}[1]{\parbox{67mm}{\centering\parbox{32mm}{\centering\fontsize{5}{5}\selectfont #1 \code{#1}}}}
+
+\begin{tabular}{@{}ccc@{}}
+  \wellplatelabel{BIOME000000001} & \wellplatelabel{BIOME000000001} & \wellplatelabel{BIOME000000001} \\
+  \wellplatelabel{BIOME000000001} & \wellplatelabel{BIOME000000001} & \wellplatelabel{BIOME000000001} \\
+\end{tabular}
+
+\end{document}
