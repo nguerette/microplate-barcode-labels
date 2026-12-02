@@ -23,7 +23,8 @@ latexEnd = r'''\end{tabular}
 \end{document}
 '''
 
-def writeBarcodeLatex(latexStream, formatString, firstNumber):
+def writeBarcodeLatex(latexStream, formatString, firstNumber=None):
+    if firstNumber is None: firstNumber = 1
     latexStream.write(latexBegin)
     for n, h in zip(range(firstNumber, firstNumber+114), itertools.cycle(range(3))):
         assert(n>=0)
@@ -34,16 +35,18 @@ def writeBarcodeLatex(latexStream, formatString, firstNumber):
         latexStream.write('\\\\\n' if h == 2 else '&')
     latexStream.write(latexEnd)
 
-def writeBarcodePDF(formatString, firstNumber):
+def writeBarcodePDF(formatString, firstNumber=None):
     pdflatexPath = shutil.which('pdflatex')
-    pdflatexProcess = subprocess.Popen(pdflatexPath, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
-    writeBarcodeLatex(pdflatexProcess.stdin, formatString, firstNumber)
-    pdflatexProcess.stdin.close()
     try:
-        pdflatexProcess.wait(5)
-    except TimeoutExpired:
-        pdflatexProcess.kill()
-        pdflatexProcess.wait()
+        pdflatexProcess = subprocess.Popen(pdflatexPath, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
+        writeBarcodeLatex(pdflatexProcess.stdin, formatString, firstNumber)
+    finally:
+        pdflatexProcess.stdin.close()
+        try:
+            pdflatexProcess.wait(5)
+        except TimeoutExpired:
+            pdflatexProcess.kill()
+            pdflatexProcess.wait()
 
 if __name__ == "__main__":
-    writeBarcodePDF('BIOME{:09d}', 115)
+    writeBarcodePDF('Barcode{:07d}')
